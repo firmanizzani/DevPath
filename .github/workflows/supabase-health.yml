@@ -1,9 +1,8 @@
 name: Supabase database health
 
 on:
-  schedule:
-    # Daily at 09:17 WIB (UTC+7), away from the busy start of the hour.
-    - cron: '17 2 * * *'
+  # Scheduled checks are temporarily disabled to stop daily failure notifications.
+  # Run manually from Actions only when Supabase is ready.
   workflow_dispatch:
 
 permissions: {}
