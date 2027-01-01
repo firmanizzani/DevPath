@@ -68,6 +68,17 @@ export const scopes: Scope[] = [
 		difficulty: 4
 	},
 	{
+		id: 'devops-engineer',
+		title: 'DevOps Engineer',
+		category: 'Engineering & Dev',
+		description:
+			'Budaya kolaborasi Dev dan Ops, version control Git, pipeline CI/CD, automasi server, observability, dan keamanan rilis.',
+		icon: 'git',
+		est_time: '~4 Jam',
+		popularity: 84,
+		difficulty: 4
+	},
+	{
 		id: 'network-engineer',
 		title: 'Network Engineer',
 		category: 'Data & Network',

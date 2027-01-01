@@ -6,6 +6,7 @@ import { modules as frontendDeveloper } from './modules/frontend-developer';
 import { modules as backendDeveloper } from './modules/backend-developer';
 import { modules as dataAnalyst } from './modules/data-analyst';
 import { modules as cloudEngineer } from './modules/cloud-engineer';
+import { modules as devopsEngineer } from './modules/devops-engineer';
 import { modules as networkEngineer } from './modules/network-engineer';
 
 export const modules: BabModule[] = [
@@ -15,6 +16,7 @@ export const modules: BabModule[] = [
 	...backendDeveloper,
 	...dataAnalyst,
 	...cloudEngineer,
+	...devopsEngineer,
 	...networkEngineer
 ].sort((a, b) => a.id - b.id);
 

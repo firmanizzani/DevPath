@@ -1,5 +1,5 @@
 /**
- * Visual audit: menghasilkan 49 SVG dari `scripts/diagrams/specs.ts`,
+ * Visual audit: menghasilkan 56 SVG dari `scripts/diagrams/specs.ts`,
  * lalu menulis `image_url` dan `diagram_caption` ke tiap file modul.
  *
  * Jalankan: bun run scripts/visual-audit.ts
@@ -18,7 +18,7 @@ const errors: string[] = [];
 const notes: string[] = [];
 
 /* --------------------------------------------------- validasi & caption */
-if (specs.length !== 49) errors.push(`specs harus 49, dapat ${specs.length}`);
+if (specs.length !== 56) errors.push(`specs harus 56, dapat ${specs.length}`);
 
 const slugs = new Set<string>();
 type Job = { spec: (typeof specs)[number]; module: (typeof modules)[number]; caption: string };
@@ -156,5 +156,5 @@ if (errors.length) {
 	process.exit(1);
 }
 
-console.log('\nVisual audit selesai: 49 SVG + patch image_url/diagram_caption.');
+console.log('\nVisual audit selesai: 56 SVG + patch image_url/diagram_caption.');
 console.log('Lanjut: npm run validate:data && npm run check && bun run db:seed (di api/)');

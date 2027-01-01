@@ -21,9 +21,9 @@ const BABS_PER_SCOPE = 7;
 const QUESTIONS_PER_BAB = 10;
 const PASS_SCORE = 70;
 
-if (TOTAL_SCOPES !== 7) push(`scope harus 7, dapat ${TOTAL_SCOPES}`);
-if (TOTAL_MODULES !== 49) push(`modul harus 49, dapat ${TOTAL_MODULES}`);
-if (TOTAL_QUESTIONS !== 490) push(`soal harus 490, dapat ${TOTAL_QUESTIONS}`);
+if (TOTAL_SCOPES !== 8) push(`scope harus 8, dapat ${TOTAL_SCOPES}`);
+if (TOTAL_MODULES !== 56) push(`modul harus 56, dapat ${TOTAL_MODULES}`);
+if (TOTAL_QUESTIONS !== 560) push(`soal harus 560, dapat ${TOTAL_QUESTIONS}`);
 
 const ids = new Set<number>();
 const questionIds = new Set<string>();
@@ -41,7 +41,7 @@ for (const scope of scopes) {
 	}
 }
 
-for (let i = 1; i <= 49; i++) {
+for (let i = 1; i <= 56; i++) {
 	if (!modules.some((m) => m.id === i)) push(`id modul hilang: ${i}`);
 }
 

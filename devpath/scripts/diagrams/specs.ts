@@ -1,8 +1,8 @@
 /**
- * 49 spesifikasi visual — satu per bab (7 scope × 7 bab).
+ * 56 spesifikasi visual — satu per bab (8 scope × 7 bab).
  * Dihasilkan `scripts/visual-audit.ts` menjadi `static/diagrams/<slug>.svg`
  * lalu ditulis balik ke field `image_url` + `diagram_caption` tiap modul.
- * Penomoran caption memakai pola `Gambar <id_modul>.1` (id global 1–49).
+ * Penomoran caption memakai pola `Gambar <id_modul>.1` (id global 1–56).
  */
 import {
 	C,
@@ -35,6 +35,7 @@ const TITLES: Record<string, string> = {
 	'backend-developer': 'Backend Developer',
 	'data-analyst': 'Data Analyst',
 	'cloud-engineer': 'Cloud Engineer',
+	'devops-engineer': 'DevOps Engineer',
 	'network-engineer': 'Network Engineer'
 };
 
@@ -1489,6 +1490,249 @@ export const specs: Spec[] = [
 					{ label: 'Fase rilis', from: 4, to: 4, tone: 'ok' }
 				],
 				footnote: 'Ansible bersifat deklaratif dan idempoten; Python imperatif untuk logika kustom'
+			})
+	},
+	/* -------------------------------------------------- devops-engineer */
+	{
+		scope: 'devops-engineer',
+		bab: 1,
+		slug: 'devops-engineer-b1',
+		caption:
+			'Gambar 50.1: Lima pilar CALMS — budaya, otomasi, efisiensi kerja, pengukuran, dan berbagi sebagai penyangga praktik DevOps.',
+		svg: () =>
+			renderCards({
+				kicker: K('devops-engineer', 1),
+				title: 'Prinsip CALMS',
+				sub: 'lima pilar budaya DevOps yang saling menopang',
+				items: [
+					{ label: 'Culture', value: 'Satu tim', sub: 'dev & ops satu tujuan', tone: 'cyan' },
+					{ label: 'Automation', value: 'Otomatis', sub: 'CI · IaC · test', tone: 'violet' },
+					{ label: 'Lean', value: 'Ubah kecil', sub: 'rilis kecil sering', tone: 'warn' },
+					{ label: 'Measurement', value: 'DORA', sub: 'frekuensi & MTTR', tone: 'ok' },
+					{ label: 'Sharing', value: 'Transparan', sub: 'dashboard · blameless', tone: 'err' }
+				],
+				footnote: 'CALMS = Culture, Automation, Lean, Measurement, Sharing — penyangga budaya DevOps'
+			})
+	},
+	{
+		scope: 'devops-engineer',
+		bab: 2,
+		slug: 'devops-engineer-b2',
+		caption:
+			'Gambar 51.1: Alur GitFlow — cabang fitur lahir dari develop, digabung ke release, naik ke main; hotfix langsung bercabang dari main.',
+		svg: () =>
+			renderLadder({
+				kicker: K('devops-engineer', 2),
+				title: 'Alur GitFlow',
+				sub: 'cabang menata pekerjaan, main tetap siap rilis',
+				items: [
+					{ label: 'main', sub: 'kode siap rilis', tone: 'ok' },
+					{ label: 'develop', sub: 'integrasi harian', tone: 'cyan' },
+					{ label: 'feature/*', sub: 'umur 1-2 hari', tone: 'violet' },
+					{ label: 'release/*', sub: 'siapkan versi', tone: 'warn' },
+					{ label: 'hotfix/*', sub: 'perbaikan darurat', tone: 'err' }
+				],
+				groups: [
+					{
+						label: 'Fase integrasi',
+						sub: 'fitur lahir dari develop lalu digabung kembali',
+						from: 1,
+						to: 2,
+						tone: 'cyan'
+					},
+					{ label: 'Fase rilis', sub: 'release naik ke main', from: 3, to: 3, tone: 'warn' },
+					{ label: 'Darurat', from: 4, to: 4, tone: 'err' }
+				],
+				footnote: 'GitFlow menjaga rilis terjadwal; trunk-based memendekkan umur cabang agar sering kembali ke main'
+			})
+	},
+	{
+		scope: 'devops-engineer',
+		bab: 3,
+		slug: 'devops-engineer-b3',
+		caption:
+			'Gambar 52.1: Pipeline CI dengan gerbang kualitas — setiap push memicu test; gagal kembali ke developer, lolos lanjut ke deploy bertahap.',
+		svg: () =>
+			renderFlowchart({
+				kicker: K('devops-engineer', 3),
+				title: 'Pipeline CI/CD',
+				sub: 'setiap push diuji sebelum menyentuh pengguna',
+				condition: 'Semua test lulus?',
+				yes: 'Lanjut build & deploy staging',
+				no: 'Gagal cepat — kembalikan ke developer',
+				after: 'Tahan rilis produksi',
+				loop: 'perbaiki lalu push ulang'
+			})
+	},
+	{
+		scope: 'devops-engineer',
+		bab: 4,
+		slug: 'devops-engineer-b4',
+		caption:
+			'Gambar 53.1: Tiga bahan Ansible — inventory menargetkan host, playbook menyusun task, role mengemasnya jadi modul pakai ulang.',
+		svg: () =>
+			renderStructure({
+				kicker: K('devops-engineer', 4),
+				title: 'Struktur Ansible',
+				sub: 'target, urutan kerja, dan modul pakai ulang',
+				panels: [
+					{
+						title: 'Inventory',
+						type: 'rows',
+						rows: [
+							['web-01', '10.0.1.10'],
+							['web-02', '10.0.1.11'],
+							['db-01', '10.0.1.20'],
+							['kelompok', 'webservers']
+						],
+						caption: 'daftar host yang jadi target'
+					},
+					{
+						title: 'Playbook',
+						type: 'rows',
+						rows: [
+							['hosts', 'webservers'],
+							['tasks', '4 langkah'],
+							['module', 'apt · copy'],
+							['notify', 'handler restart']
+						],
+						caption: 'urutan task per host'
+					},
+					{
+						title: 'Role',
+						type: 'rows',
+						rows: [
+							['tasks/', 'urutan kerja'],
+							['templates/', 'file jadi'],
+							['defaults/', 'nilai bawaan'],
+							['meta/', 'dependensi']
+						],
+						caption: 'kemasan siap pakai ulang'
+					}
+				],
+				footnote: 'idempoten: jalankan berkali-kali, keadaan akhir tetap sama'
+			})
+	},
+	{
+		scope: 'devops-engineer',
+		bab: 5,
+		slug: 'devops-engineer-b5',
+		caption:
+			'Gambar 54.1: Tiga pilar observability — metrik, log, dan trace dikumpulkan dari aplikasi, disimpan khusus, lalu tampil di dashboard dan alert.',
+		svg: () =>
+			renderArch({
+				kicker: K('devops-engineer', 5),
+				title: 'Observability Stack',
+				sub: 'dari sumber data ke penyimpanan, lalu ke tampilan',
+				columns: [
+					{
+						title: 'SUMBER',
+						nodes: [
+							{ label: 'Aplikasi', sub: '/metrics', tone: 'cyan' },
+							{ label: 'Layanan', sub: 'log json', tone: 'violet' },
+							{ label: 'Antar layanan', sub: 'trace id', tone: 'warn' }
+						]
+					},
+					{
+						title: 'SIMPAN',
+						nodes: [
+							{ label: 'Prometheus', sub: 'time series', tone: 'cyan' },
+							{ label: 'ELK / Loki', sub: 'indeks log', tone: 'violet' },
+							{ label: 'Jaeger', sub: 'span & trace', tone: 'warn' }
+						]
+					},
+					{
+						title: 'TAMPIL',
+						nodes: [
+							{ label: 'Grafana', sub: 'dashboard', tone: 'ok' },
+							{ label: 'Alertmanager', sub: 'notifikasi', tone: 'err' },
+							{ label: 'Runbook', sub: 'langkah tangani', tone: 'ok' }
+						]
+					}
+				],
+				edges: [
+					{ from: [0, 0], to: [1, 0], tone: 'cyan' },
+					{ from: [0, 1], to: [1, 1], tone: 'violet' },
+					{ from: [0, 2], to: [1, 2], tone: 'warn' },
+					{ from: [1, 0], to: [2, 0], tone: 'ok' },
+					{ from: [1, 1], to: [2, 1], label: 'query', tone: 'err' },
+					{ from: [1, 2], to: [2, 2], tone: 'ok' }
+				],
+				footnote: 'metrics untuk pola, logs untuk detail, traces untuk perjalanan request'
+			})
+	},
+	{
+		scope: 'devops-engineer',
+		bab: 6,
+		slug: 'devops-engineer-b6',
+		caption:
+			'Gambar 55.1: Empat strategi rilis dibandingkan dari sisi risiko, kecepatan rollback, momen paling cocok, dan tingkat kerumitan.',
+		svg: () =>
+			renderMatrix({
+				kicker: K('devops-engineer', 6),
+				title: 'Strategi Rilis',
+				sub: 'makin kecil trafik yang disentuh, makin kecil risiko',
+				cols: ['Rolling', 'Blue-Green', 'Canary', 'Feature Flag'],
+				rows: [
+					{
+						label: 'Risiko saat rilis',
+						sub: 'Kriteria',
+						cells: [
+							{ text: 'Sedang' },
+							{ text: 'Tinggi sesaat', tone: 'warn' },
+							{ text: 'Rendah', tone: 'ok' },
+							{ text: 'Sangat rendah', tone: 'ok' }
+						]
+					},
+					{
+						label: 'Kecepatan rollback',
+						cells: [
+							{ text: 'Sedang' },
+							{ text: 'Seketika', tone: 'ok' },
+							{ text: 'Cepat', tone: 'ok' },
+							{ text: 'Seketika', tone: 'ok' }
+						]
+					},
+					{
+						label: 'Paling cocok untuk',
+						cells: [
+							{ text: 'Perubahan rutin' },
+							{ text: 'Versi mayor' },
+							{ text: 'Rilis berisiko' },
+							{ text: 'Uji bertahap' }
+						]
+					},
+					{
+						label: 'Kompleksitas',
+						cells: [
+							{ text: 'Rendah', tone: 'ok' },
+							{ text: 'Sedang' },
+							{ text: 'Sedang' },
+							{ text: 'Tinggi', tone: 'warn' }
+						]
+					}
+				]
+			})
+	},
+	{
+		scope: 'devops-engineer',
+		bab: 7,
+		slug: 'devops-engineer-b7',
+		caption:
+			'Gambar 56.1: Sabuk keamanan di pipeline — kode dipindai saat ditulis, dependensi saat dipasang, image saat dibangun, lalu ditandatangani sebelum deploy.',
+		svg: () =>
+			renderFlow({
+				kicker: K('devops-engineer', 7),
+				title: 'Sabuk Keamanan DevSecOps',
+				sub: 'pemeriksaan menempel di sepanjang pipeline, bukan di akhir',
+				steps: [
+					{ label: 'Tulis kode', sub: 'SAST', tone: 'cyan' },
+					{ label: 'Pasang dependensi', sub: 'SCA', tone: 'violet' },
+					{ label: 'Build image', sub: 'scan CVE', tone: 'warn' },
+					{ label: 'Tanda tangan', sub: 'cosign', tone: 'ok' },
+					{ label: 'Deploy', sub: 'verifikasi', tone: 'cyan' }
+				],
+				cycle: true
 			})
 	}
 ];

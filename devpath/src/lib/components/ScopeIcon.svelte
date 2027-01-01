@@ -1,5 +1,14 @@
 <script lang="ts">
-	import { Terminal, Spline, Code, Server, ChartColumnIncreasing, Cloud, Network } from '@lucide/svelte';
+	import {
+		Terminal,
+		Spline,
+		Code,
+		Server,
+		ChartColumnIncreasing,
+		Cloud,
+		Network,
+		GitBranch
+	} from '@lucide/svelte';
 
 	let { icon, size = 20, class: klass = '' }: { icon: string; size?: number; class?: string } =
 		$props();
@@ -11,7 +20,8 @@
 		server: Server,
 		chart: ChartColumnIncreasing,
 		cloud: Cloud,
-		network: Network
+		network: Network,
+		git: GitBranch
 	};
 
 	const Icon = $derived(map[icon] ?? Terminal);
