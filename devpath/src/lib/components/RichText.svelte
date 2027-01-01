@@ -2,8 +2,9 @@
 	let {
 		text = '',
 		allowInlineMarkup = true,
-		dropCap = false
-	}: { text?: string; allowInlineMarkup?: boolean; dropCap?: boolean } = $props();
+		dropCap = false,
+		className = ''
+	}: { text?: string; allowInlineMarkup?: boolean; dropCap?: boolean; className?: string } = $props();
 
 	function escapeHtml(input: string): string {
 		return input
@@ -44,7 +45,7 @@
 	);
 </script>
 
-<div class="rt space-y-4 {dropCap ? 'dropcap' : ''}">
+<div class="rt space-y-4 {dropCap ? 'dropcap' : ''} {className}">
 	{#each paragraphs as p, i (i)}
 		<p class="text-ink-2 leading-relaxed text-[16px]">{@html p}</p>
 	{/each}

@@ -12,12 +12,12 @@
 	const line = 'var(--c-line)';
 </script>
 
-<div class="w-full overflow-hidden rounded-lg border border-line bg-surface">
+<div class="w-full overflow-x-auto rounded-lg border border-line bg-surface">
 	<svg
 		viewBox="0 0 720 300"
 		role="img"
 		aria-label="Diagram ilustrasi materi"
-		class="w-full h-auto block"
+		class="w-full min-w-[640px] h-auto block"
 		preserveAspectRatio="xMidYMid meet"
 	>
 		{#if kind === 'client-server'}

@@ -299,12 +299,12 @@
 				</div>
 			</div>
 
-			<div class="flex items-center gap-3">
+			<div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
 				<button
 					type="button"
 					onclick={() => gotoQ(idx - 1)}
 					disabled={idx === 0}
-					class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-line text-sm font-semibold text-ink-2 hover:text-ink transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+					class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-line text-sm font-semibold text-ink-2 hover:text-ink transition-all disabled:opacity-40 disabled:cursor-not-allowed w-full sm:w-auto"
 				>
 					<ArrowLeft size={15} /> Sebelumnya
 				</button>
@@ -313,7 +313,7 @@
 					<button
 						type="button"
 						onclick={stepNext}
-						class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all active:scale-[0.98] bg-ink text-canvas hover:opacity-90"
+						class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all active:scale-[0.98] bg-ink text-canvas hover:opacity-90 w-full sm:w-auto"
 					>
 						Selanjutnya ({idx + 2}/{total})
 						<ArrowRight size={15} />
@@ -323,7 +323,7 @@
 						type="button"
 						onclick={finish}
 						disabled={!allAnswered || submitting}
-						class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed {allAnswered
+						class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed w-full sm:w-auto {allAnswered
 							? 'bg-ink text-canvas hover:opacity-90'
 							: 'bg-raised text-ink-4'}"
 					>

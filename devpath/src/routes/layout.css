@@ -377,7 +377,8 @@ pre[class*='language-'] {
 	background: var(--c-raised);
 	border: 1px solid var(--c-line);
 	color: var(--c-ink);
-	white-space: nowrap;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 
 .rt a {

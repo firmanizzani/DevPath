@@ -17,6 +17,7 @@
 	import { progress, totalXp, statsFor, passed, PASS_SCORE, BABS_PER_SCOPE } from '$lib/services/progress';
 	import { readResult, formatDuration, type QuizResult } from '$lib/services/result';
 	import { nextModule } from '$lib/data';
+	import RichText from '$lib/components/RichText.svelte';
 
 	let { data } = $props();
 
@@ -136,10 +137,12 @@
 						>
 							{#if pass}<Check size={12} strokeWidth={3} /> Lulus!{:else}<RotateCcw size={12} /> Ulangi{/if}
 						</span>
-						<p class="label text-ink-4 mt-3">Standar Kelulusan: {PASS_SCORE}% ({Math.round((PASS_SCORE / 100) * result.total)}/{result.total} benar)</p>
 					</div>
 				</div>
 			</div>
+			<p class="label text-ink-4 mt-4 text-center px-4">
+				Standar Kelulusan: {PASS_SCORE}% ({Math.round((PASS_SCORE / 100) * result.total)}/{result.total} benar)
+			</p>
 		</div>
 
 		<!-- stat cards -->
@@ -202,8 +205,8 @@
 		<!-- bab berikutnya -->
 		{#if next}
 			<section class="mt-6 rounded-xl border {pass ? 'border-ok-line' : 'border-line'} overflow-hidden">
-				<div class="flex items-center gap-3 px-5 py-3 border-b {pass ? 'border-ok-line bg-ok-tint' : 'border-line bg-surface'}">
-					<span class="label px-2 py-0.5 rounded-xs {pass ? 'bg-ok text-canvas' : 'bg-warn text-canvas'}">
+				<div class="flex flex-wrap items-center gap-2 sm:gap-3 px-4 sm:px-5 py-3 border-b {pass ? 'border-ok-line bg-ok-tint' : 'border-line bg-surface'}">
+					<span class="label px-2 py-0.5 rounded-xs shrink-0 {pass ? 'bg-ok text-canvas' : 'bg-warn text-canvas'}">
 						{pass ? 'Konten Baru Terbuka' : 'Bab Berikutnya Terkunci'}
 					</span>
 					<span class="label text-ink-3">
@@ -211,7 +214,7 @@
 					</span>
 				</div>
 
-				<div class="grid md:grid-cols-[1fr_auto] gap-6 p-6 bg-surface">
+				<div class="grid md:grid-cols-[1fr_auto] gap-6 p-4 sm:p-6 bg-surface">
 					<div class="min-w-0">
 						<h2 class="text-[24px] leading-8 font-bold text-ink tracking-tight">Bab {next.bab_number}: {next.title}</h2>
 						<p class="text-sm leading-[22px] text-ink-3 mt-2 max-w-2xl">{next.subtitle} · lanjutkan alur belajar kamu tanpa kehilangan momentum.</p>
@@ -229,7 +232,7 @@
 						</div>
 					</div>
 
-					<div class="rounded-lg border border-line bg-code-bg p-4 min-w-[260px] self-start">
+					<div class="rounded-lg border border-line bg-code-bg p-4 min-w-0 md:min-w-[260px] self-start">
 						<div class="flex items-center justify-between mb-3">
 							<span class="label text-ink-4">devpath:~/modul-{String(next.bab_number).padStart(2, '0')}</span>
 						<span class="label px-1.5 py-0.5 rounded-xs {pass ? 'bg-ok-tint text-ok border border-ok-line' : 'bg-warn-tint text-warn border border-warn-line'}"
@@ -271,16 +274,26 @@
 					{@const jawaban = result.answers[i] ?? -1}
 					{@const benar = jawaban === question.correct_answer_index}
 					<li class="rounded-xl bg-surface border {benar ? 'border-line' : 'border-err-line'} p-4">
-						<div class="flex flex-wrap items-start gap-4">
+						<div class="flex flex-wrap items-start gap-x-4 gap-y-3">
 							<span
-								class="w-8 h-8 shrink-0 rounded-md border grid place-items-center mono text-sm font-semibold {benar
+								class="w-8 h-8 shrink-0 rounded-md border grid place-items-center mono text-sm font-semibold order-1 {benar
 									? 'bg-elevated border-line text-ink-2'
 									: 'bg-err-tint border-err-line text-err'}"
 							>
 								{i + 1}
 							</span>
-							<div class="flex-1 min-w-0">
-								<p class="text-[15px] font-semibold text-ink leading-6">{question.question}</p>
+							<span
+								class="label px-2.5 py-1 rounded-xs shrink-0 inline-flex items-center gap-1.5 order-2 sm:order-3 sm:ml-auto {benar
+									? 'bg-ok-tint text-ok border border-ok-line'
+									: 'bg-err-tint text-err border border-err-line'}"
+							>
+								{#if benar}<Check size={11} strokeWidth={3} /> Benar{:else}<X size={11} strokeWidth={3} /> Perlu Penguatan{/if}
+							</span>
+							<div class="order-3 sm:order-2 basis-full sm:basis-auto sm:flex-1 min-w-0">
+								<RichText
+									text={question.question}
+									className="text-[15px] leading-6 [&_p]:text-[15px] [&_p]:leading-6 [&_p]:font-semibold [&_p]:text-ink"
+								/>
 
 								<!-- empat pilihan ganda + status jawaban -->
 								<ol class="mt-3 space-y-2">
@@ -288,7 +301,7 @@
 										{@const kunci = oi === question.correct_answer_index}
 										{@const pilihanKu = oi === jawaban}
 										<li
-											class="flex items-start gap-2.5 rounded-lg border px-3 py-2 text-sm leading-[22px] {kunci
+											class="flex flex-wrap items-start gap-x-2.5 gap-y-1.5 rounded-lg border px-3 py-2 text-sm leading-[22px] {kunci
 												? 'border-ok-line bg-ok-tint/70 text-ink'
 												: pilihanKu
 													? 'border-err-line bg-err-tint/70 text-ink'
@@ -305,33 +318,31 @@
 											</span>
 											<span class="flex-1 min-w-0">{option}</span>
 											{#if kunci}
-												<span
-													class="label px-1.5 py-0.5 rounded-xs shrink-0 inline-flex items-center gap-1 bg-ok text-canvas"
-												>
-													<Check size={10} strokeWidth={3} /> Jawaban benar
+												<span class="basis-full pl-[30px] flex sm:basis-auto sm:pl-0">
+													<span
+														class="label px-1.5 py-0.5 rounded-xs inline-flex items-center gap-1 bg-ok text-canvas shrink-0"
+													>
+														<Check size={10} strokeWidth={3} /> Jawaban benar
+													</span>
 												</span>
 											{:else if pilihanKu}
-												<span
-													class="label px-1.5 py-0.5 rounded-xs shrink-0 inline-flex items-center gap-1 bg-err text-canvas"
-												>
-													<X size={10} strokeWidth={3} /> Jawabanku
+												<span class="basis-full pl-[30px] flex sm:basis-auto sm:pl-0">
+													<span
+														class="label px-1.5 py-0.5 rounded-xs inline-flex items-center gap-1 bg-err text-canvas shrink-0"
+													>
+														<X size={10} strokeWidth={3} /> Jawabanku
+													</span>
 												</span>
 											{/if}
 										</li>
 									{/each}
 								</ol>
 
-								<p class="text-[13px] leading-5 text-ink-3 mt-2.5">
-									<b class="text-ink-2 font-semibold">Pembahasan:</b> {question.explanation}
-								</p>
+								<RichText
+									text={'**Pembahasan:** ' + question.explanation}
+									className="mt-2.5 [&_p]:text-[13px] [&_p]:leading-5 [&_p]:text-ink-3"
+								/>
 							</div>
-							<span
-								class="label px-2.5 py-1 rounded-xs shrink-0 inline-flex items-center gap-1.5 {benar
-									? 'bg-ok-tint text-ok border border-ok-line'
-									: 'bg-err-tint text-err border border-err-line'}"
-							>
-								{#if benar}<Check size={11} strokeWidth={3} /> Benar{:else}<X size={11} strokeWidth={3} /> Perlu Penguatan{/if}
-							</span>
 						</div>
 					</li>
 				{/each}

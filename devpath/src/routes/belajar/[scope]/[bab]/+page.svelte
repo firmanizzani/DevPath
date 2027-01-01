@@ -103,19 +103,22 @@
 {:else}
 	<!-- strip progres -->
 	<div class="sticky top-16 z-30 bg-canvas/92 backdrop-blur-xl border-b border-line">
-		<div class="px-4 md:px-8 py-2.5 flex items-center gap-4">
-			<div class="flex items-center gap-2.5 shrink-0">
-				<span class="label text-ink-3">Bab {data.mod.bab_number} dari {stats.total}</span>
-				<span class="label px-2 py-0.5 rounded-xs bg-warn-tint text-warn border border-warn-line"
-					>({stats.percent}% Selesai)</span
+		<div class="px-4 md:px-8 py-2.5 flex items-center gap-3">
+			<div class="flex items-center gap-2 shrink-0">
+				<span class="label text-ink-3 whitespace-nowrap">Bab {data.mod.bab_number} dari {stats.total}</span>
+				<span class="label px-2 py-0.5 rounded-xs bg-warn-tint text-warn border border-warn-line whitespace-nowrap"
+					><span class="hidden sm:inline">({stats.percent}% Selesai)</span
+					><span class="sm:hidden">({stats.percent}%)</span></span
 				>
-				<span class="label text-ink-4 hidden sm:inline">• Sedang Berjalan</span>
+				<span class="label text-ink-4 hidden sm:inline whitespace-nowrap">• Sedang Berjalan</span>
 			</div>
 			<div class="flex-1 hidden sm:block max-w-xs">
 				<ProgressBar percent={stats.percent} tone="warn" height="h-1" />
 			</div>
-			<span class="label text-ink-4 ml-auto flex items-center gap-1.5">
-				<BookOpen size={12} /> ~{minutes} Menit Membaca
+			<span class="label text-ink-4 ml-auto flex items-center gap-1.5 whitespace-nowrap">
+				<BookOpen size={12} />
+				<span class="hidden sm:inline">~{minutes} Menit Membaca</span>
+				<span class="sm:hidden">~{minutes} mnt</span>
 			</span>
 		</div>
 	</div>
@@ -160,14 +163,16 @@
 
 			{#if data.mod.image_url}
 				<figure class="my-8">
-					<img
-						src={data.mod.image_url}
-						alt={visualAlt}
-						loading="lazy"
-						width="960"
-						height="540"
-						class="w-full h-auto rounded-xl border border-line bg-ink/40"
-					/>
+					<div class="overflow-x-auto rounded-xl border border-line bg-ink/40">
+						<img
+							src={data.mod.image_url}
+							alt={visualAlt}
+							loading="lazy"
+							width="960"
+							height="540"
+							class="block w-full min-w-[760px] lg:min-w-0 h-auto"
+						/>
+					</div>
 					{#if data.mod.diagram_caption}
 						<figcaption class="text-[13px] text-ink-3 mt-3 flex gap-2">
 							<span class="text-info shrink-0">◈</span>
@@ -271,10 +276,10 @@
 
 	<!-- action bar -->
 	<div class="sticky bottom-0 z-30 bg-canvas/92 backdrop-blur-xl border-t border-line">
-		<div class="px-4 md:px-8 py-3 flex items-center justify-between gap-3 max-w-5xl mx-auto">
+		<div class="px-4 md:px-8 py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3 max-w-5xl mx-auto">
 			<a
 				href={prevModule}
-				class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-line text-ink-2 hover:text-ink text-sm font-medium transition-colors"
+				class="inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg bg-surface border border-line text-ink-2 hover:text-ink text-sm font-medium transition-colors flex-1 sm:flex-none"
 			>
 				<ArrowLeft size={15} /> <span class="hidden sm:inline">Bab Sebelumnya</span>
 			</a>
@@ -282,12 +287,12 @@
 			<button
 				type="button"
 				onclick={toggleMarked}
-				class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors {marked
+				class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-lg text-sm font-medium transition-colors flex-1 sm:flex-none {marked
 					? 'bg-ok-tint border border-ok-line text-ok'
 					: 'bg-surface border border-line text-ink-2 hover:text-ink'}"
 			>
 				<span
-					class="w-4 h-4 rounded-[3px] border grid place-items-center {marked
+					class="w-4 h-4 shrink-0 rounded-[3px] border grid place-items-center {marked
 						? 'bg-ok border-ok text-canvas'
 						: 'border-line-strong'}"
 				>
@@ -300,7 +305,7 @@
 			<button
 				type="button"
 				onclick={() => goto(`/kuis/${data.scope.id}/${data.mod.bab_number}`)}
-				class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-ink text-canvas text-sm font-semibold hover:opacity-90 transition-all active:scale-[0.98]"
+				class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-ink text-canvas text-sm font-semibold hover:opacity-90 transition-all active:scale-[0.98] w-full md:w-auto"
 			>
 				<ListChecks size={15} />
 				<span>Lanjut ke Kuis ({data.mod.quiz.length} Soal)</span>

@@ -208,13 +208,14 @@
 	</div>
 
 	{#if mobileOpen}
-		<div class="lg:hidden border-t border-line px-4 py-4 space-y-3 bg-canvas animate-fade">
+		<div class="lg:hidden border-t border-line px-4 py-4 space-y-3 bg-canvas animate-fade max-h-[calc(100svh-4rem)] overflow-y-auto">
 			<form onsubmit={onSearch} class="flex items-center bg-surface rounded-lg px-3 py-2 border border-line">
-				<Search size={16} class="text-ink-4 mr-2" />
+				<Search size={16} class="text-ink-4 mr-2 shrink-0" />
 				<input
 					bind:value={q}
 					type="search"
 					placeholder="Cari alur karir..."
+					aria-label="Cari alur karir"
 					class="bg-transparent border-none outline-none text-sm text-ink placeholder:text-ink-4 w-full"
 				/>
 			</form>

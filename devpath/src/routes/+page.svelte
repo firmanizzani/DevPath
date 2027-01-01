@@ -145,13 +145,13 @@
 			{/each}
 		</div>
 
-		<div class="flex items-center justify-between w-full md:w-auto gap-4 shrink-0">
-			<span class="text-[11px] mono text-ink-3 flex items-center gap-2">
-				<span class="w-1.5 h-1.5 rounded-full bg-ink"></span>
+		<div class="flex flex-wrap items-center justify-between w-full md:w-auto gap-3 shrink-0">
+			<span class="text-[11px] mono text-ink-3 flex items-center gap-2 whitespace-nowrap">
+				<span class="w-1.5 h-1.5 rounded-full bg-ink shrink-0"></span>
 				<span>Menampilkan {filtered.length} alur karir tersedia</span>
 			</span>
 			<div
-				class="relative flex items-center bg-elevated border border-line rounded-lg px-3 py-1.5 text-ink-3"
+				class="relative flex items-center ml-auto bg-elevated border border-line rounded-lg px-3 py-1.5 text-ink-3 shrink-0"
 			>
 				<SlidersHorizontal size={14} class="mr-1.5 text-ink-4" />
 				<select

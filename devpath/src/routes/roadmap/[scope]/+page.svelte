@@ -20,7 +20,7 @@
 	</a>
 
 	<!-- Ringkasan scope -->
-	<div class="rounded-xl bg-surface border border-line p-6 mb-8">
+	<div class="rounded-xl bg-surface border border-line p-5 sm:p-6 mb-8">
 		<div class="flex flex-wrap items-start justify-between gap-4">
 			<div class="flex items-start gap-4 min-w-0">
 				<div class="w-12 h-12 rounded-lg bg-elevated border border-line grid place-items-center text-ink shrink-0">
@@ -37,9 +37,9 @@
 					<p class="text-sm text-ink-3 mt-1 max-w-xl">{data.scope.description}</p>
 				</div>
 			</div>
-			<div class="text-right shrink-0">
+			<div class="flex items-baseline gap-2 w-full sm:w-auto sm:block sm:text-right shrink-0">
 				<p class="text-[28px] leading-8 font-bold text-ink mono">{stats.percent}%</p>
-				<p class="label text-ink-4 mt-0.5">{stats.completed}/{stats.total} bab selesai</p>
+				<p class="label text-ink-4 sm:mt-0.5">{stats.completed}/{stats.total} bab selesai</p>
 			</div>
 		</div>
 
@@ -47,18 +47,18 @@
 			<ProgressBar percent={stats.percent} tone={stats.status === 'completed' ? 'ok' : stats.status === 'in-progress' ? 'warn' : 'neutral'} height="h-2" />
 		</div>
 
-		<div class="mt-5 grid grid-cols-3 gap-3">
-			<div class="rounded-lg bg-elevated border border-line px-3 py-2.5">
+		<div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
+			<div class="rounded-lg bg-elevated border border-line px-3 py-2.5 flex items-center justify-between gap-2 sm:block">
 				<p class="label text-ink-4 flex items-center gap-1.5"><Target size={11} /> Rata-rata</p>
-				<p class="mono text-sm font-semibold text-ink mt-1">{avgScore || '—'}{avgScore ? '/100' : ''}</p>
+				<p class="mono text-sm font-semibold text-ink sm:mt-1">{avgScore || '—'}{avgScore ? '/100' : ''}</p>
 			</div>
-			<div class="rounded-lg bg-elevated border border-line px-3 py-2.5">
+			<div class="rounded-lg bg-elevated border border-line px-3 py-2.5 flex items-center justify-between gap-2 sm:block">
 				<p class="label text-ink-4 flex items-center gap-1.5"><Zap size={11} /> XP</p>
-				<p class="mono text-sm font-semibold text-warn mt-1">+{p.xp} XP</p>
+				<p class="mono text-sm font-semibold text-warn sm:mt-1">+{p.xp} XP</p>
 			</div>
-			<div class="rounded-lg bg-elevated border border-line px-3 py-2.5">
+			<div class="rounded-lg bg-elevated border border-line px-3 py-2.5 flex items-center justify-between gap-2 sm:block">
 				<p class="label text-ink-4 flex items-center gap-1.5"><Trophy size={11} /> Total XP</p>
-				<p class="mono text-sm font-semibold text-ink mt-1">{totalXp($progress)} XP</p>
+				<p class="mono text-sm font-semibold text-ink sm:mt-1">{totalXp($progress)} XP</p>
 			</div>
 		</div>
 	</div>
