@@ -1,4 +1,4 @@
-import type { Session, User } from '@supabase/supabase-js';
+import type { User } from '@supabase/supabase-js';
 import type { createServerClient } from '@supabase/ssr';
 
 type SupabaseServerClient = ReturnType<typeof createServerClient>;
@@ -18,7 +18,6 @@ declare global {
 		// interface Error {}
 		interface Locals {
 			supabase: SupabaseServerClient;
-			session: Session | null;
 			user: User | null;
 		}
 		interface PageData {

@@ -15,7 +15,14 @@
 	import ThemeToggle from './ThemeToggle.svelte';
 	import logo from '$lib/assets/favicon.svg';
 	import { progress, resetAll, totalXp } from '$lib/services/progress';
-	import { signOut, initials } from '$lib/services/supabase';
+
+	function initials(name: string): string {
+		const parts = name.trim().split(/\s+/).filter(Boolean);
+		if (!parts.length) return 'DP';
+		const first = parts[0][0] ?? '';
+		const second = parts.length > 1 ? (parts[parts.length - 1][0] ?? '') : (parts[0][1] ?? '');
+		return (first + second).toUpperCase();
+	}
 
 	let q = $state('');
 	let mobileOpen = $state(false);
@@ -58,6 +65,7 @@
 	async function doLogout() {
 		profileOpen = false;
 		mobileOpen = false;
+		const { signOut } = await import('$lib/services/supabase');
 		await signOut();
 		await invalidateAll();
 		goto('/');

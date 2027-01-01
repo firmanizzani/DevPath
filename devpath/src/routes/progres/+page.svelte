@@ -3,9 +3,8 @@
 	import { page } from '$app/state';
 	import ProgressBar from '$lib/components/ProgressBar.svelte';
 	import ScopeIcon from '$lib/components/ScopeIcon.svelte';
-	import { scopes, TOTAL_MODULES, TOTAL_QUESTIONS } from '$lib/data';
+	import { scopes, TOTAL_MODULES, TOTAL_QUESTIONS } from '$lib/data/meta';
 	import { progress, statsFor, totalXp, resetAll, currentBab, BABS_PER_SCOPE } from '$lib/services/progress';
-	import { resetRemoteProgress } from '$lib/services/progressSync';
 
 	const user = $derived(page.data.user ?? null);
 
@@ -26,7 +25,10 @@
 			: 'Hapus semua progres belajar di perangkat ini?';
 		if (!confirm(message)) return;
 		resetAll();
-		if (user) await resetRemoteProgress();
+		if (user) {
+			const { resetRemoteProgress } = await import('$lib/services/progressSync');
+			await resetRemoteProgress();
+		}
 	}
 </script>
 

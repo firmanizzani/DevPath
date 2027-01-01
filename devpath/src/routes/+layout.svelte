@@ -1,35 +1,31 @@
 <script lang="ts">
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';
-	import { onMount } from 'svelte';
+	import '@fontsource-variable/geist';
+	import '@fontsource-variable/jetbrains-mono';
 	import { onNavigate } from '$app/navigation';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import { hydrateProgress } from '$lib/services/progress';
-	import { authUser, initAuth } from '$lib/services/supabase';
-	import { bootstrapSync } from '$lib/services/progressSync';
 
-	let { children } = $props();
+	let { data, children } = $props();
 
-	onMount(() => {
-		hydrateProgress();
+	let hydrated = false;
+	let syncedUser: string | null = null;
 
-		const stopAuth = initAuth();
-		let syncedUser: string | null = null;
+	$effect(() => {
+		if (!hydrated) {
+			hydrated = true;
+			hydrateProgress();
+		}
 
-		const stopWatch = authUser.subscribe((user) => {
-			if (user?.id && user.id !== syncedUser) {
-				syncedUser = user.id;
-				void bootstrapSync();
-			} else if (!user) {
-				syncedUser = null;
-			}
-		});
-
-		return () => {
-			stopAuth();
-			stopWatch();
-		};
+		const userId = data.user?.id ?? null;
+		if (userId && userId !== syncedUser) {
+			syncedUser = userId;
+			void import('$lib/services/progressSync').then(({ bootstrapSync }) => bootstrapSync());
+		} else if (!userId) {
+			syncedUser = null;
+		}
 	});
 
 	onNavigate((navigation) => {

@@ -18,15 +18,18 @@ export const handle: Handle = async ({ event, resolve }) => {
 		}
 	});
 
-	const {
-		data: { user }
-	} = await event.locals.supabase.auth.getUser();
-	event.locals.user = user;
+	const hasSessionCookie = event.cookies
+		.getAll()
+		.some((cookie) => cookie.name.startsWith('sb-') && cookie.name.includes('-auth-token'));
 
-	const {
-		data: { session }
-	} = await event.locals.supabase.auth.getSession();
-	event.locals.session = session;
+	if (hasSessionCookie) {
+		const {
+			data: { user }
+		} = await event.locals.supabase.auth.getUser();
+		event.locals.user = user;
+	} else {
+		event.locals.user = null;
+	}
 
 	return resolve(event);
 };
