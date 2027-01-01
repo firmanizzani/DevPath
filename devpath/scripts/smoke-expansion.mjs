@@ -16,8 +16,8 @@ const page = await ctx.newPage();
 let res = await page.goto(BASE, { waitUntil: 'load' });
 ok('home status 200', res.status() === 200, String(res.status()));
 let body = await page.textContent('body');
-ok('home shows 49 Modul', body.includes('49 Modul'), body.match(/\d+ Modul/)?.[0] ?? '?');
-ok('home shows 490 soal', body.includes('490 soal'));
+ok('home shows 56 Modul', body.includes('56 Modul'), body.match(/\d+ Modul/)?.[0] ?? '?');
+ok('home shows 560 soal', body.includes('560 soal'));
 
 // 2. Login (tema light, tanpa force dark)
 res = await page.goto(`${BASE}/login`, { waitUntil: 'load' });

@@ -7,10 +7,10 @@ Platform belajar IT terbuka untuk pemula: **Pilih Scope → Baca Materi → Kerj
 
 ## Fitur
 
-- **7 Career Paths × 7 Bab = 49 modul** (Software Engineer, UI/UX Designer, Frontend, Backend, Data Analyst, Cloud, Network) dengan **490 soal kuis** (10 soal per bab).
+- **8 Career Paths × 7 Bab = 56 modul** (Software Engineer, UI/UX Designer, Frontend, Backend, Data Analyst, Cloud, DevOps, Network) dengan **560 soal kuis** (10 soal per bab).
 - **Katalog interaktif**: hero + statistik, filter kategori (`All Scope / Engineering & Dev / Data & Network / Desain`), sorting, pencarian, progress bar per kartu.
 - **Roadmap node view**: 7 node per alur, bab terbuka/terkunci otomatis — bab berikutnya terbuka bila kuis bab sebelumnya meraih **skor ≥ 70 (7 dari 10 benar)**; di bawah itu bab tetap terkunci dan kuis bisa diulang.
-- **Material reader**: penjelasan ringkas, **1 visual SVG per bab** (49 diagram relevan dengan `alt` + caption “Gambar N.1”), blok kode dengan syntax highlighting (Prism.js), 3 poin kunci, tombol “Lanjut ke Kuis”.
+- **Material reader**: penjelasan ringkas, **1 visual SVG per bab** (56 diagram relevan dengan `alt` + caption “Gambar N.1”), blok kode dengan syntax highlighting (Prism.js), 3 poin kunci, tombol “Lanjut ke Kuis”.
 - **Interactive quiz**: 10 soal pilihan ganda per bab dengan paginasi nomor 1–10, semua jawaban dikumpulkan sekaligus di akhir (kunci jawaban baru terlihat di halaman hasil), hitung XP & akurasi, navigasi keyboard (`Enter` / `1-4` / `←` `→`).
 - **Hasil kuis**: ring skor, kartu statistik, lencana, **status unlock bab berikutnya** (lulus ≥ 70 vs terkunci), dan tinjauan lengkap tiap pertanyaan beserta pembahasan.
 - **Dark/Light mode** di seluruh halaman termasuk `/login` & `/register`, responsif (mobile–desktop), animasi View Transitions antar halaman.
@@ -33,10 +33,10 @@ Platform belajar IT terbuka untuk pemula: **Pilih Scope → Baca Materi → Kerj
 eduweb/
 ├── devpath/                  # Frontend SvelteKit
 │   ├── scripts/              # validate-data.ts, visual-audit.ts + diagrams/{lib,specs}.ts, skrip QA
-│   ├── static/diagrams/      # 49 visual SVG per bab (dihasilkan visual-audit.ts)
+│   ├── static/diagrams/      # 56 visual SVG per bab (dihasilkan visual-audit.ts)
 │   └── src/
 │       ├── lib/components/   # Header, ScopeCard, CodeBlock, Diagram, RichText, dll.
-│       ├── lib/data/         # 49 modul (7 file per scope, 490 soal) + tipe data
+│       ├── lib/data/         # 56 modul (8 file per scope, 560 soal) + tipe data
 │       ├── lib/services/     # progress.ts (LocalStorage), progressSync.ts (cloud), content.ts, result.ts
 │       ├── hooks.server.ts   # sesi Supabase (SSR) → locals.supabase / locals.user
 │       └── routes/           # /, /progres, /tentang, /roadmap/[scope],
@@ -143,7 +143,7 @@ Tanpa `DATABASE_URL`, API otomatis menyajikan konten lokal — frontend tetap be
    ```bash
    cd api
    bun run db:push      # buat tabel dari Drizzle schema  (atau jalankan supabase/schema.sql)
-   bun run db:seed      # sinkronkan 49 modul & 490 soal (konten lama otomatis diganti)
+   bun run db:seed      # sinkronkan 56 modul & 560 soal (konten lama otomatis diganti)
    bun run dev
    ```
 
@@ -225,17 +225,17 @@ Semua fitur belajar tetap jalan **tanpa** langkah ini; dengan auth, pengguna bis
    (union, skor tertinggi menang), lalu tiap kuis yang selesai di-push ke API
    `POST /api/progress/complete` dengan `Bearer` token. Tanpa login — fallback LocalStorage murni.
 
-## Visual Materi (49 Diagram SVG)
+## Visual Materi (56 Diagram SVG)
 
 Setiap bab punya tepat satu visual di `devpath/static/diagrams/<scope>-b<bab>.svg`, dirujuk lewat
 kolom `image_url` dan dirender sebagai `<figure>` + `<img alt>` + `<figcaption>` di halaman
 `/belajar/[scope]/[bab]` (fallback ke komponen `Diagram` bila `image_url` kosong).
 
-- **Spesifikasi**: `devpath/scripts/diagrams/specs.ts` — 49 entri (slug, caption “Gambar N.1”, isi diagram).
+- **Spesifikasi**: `devpath/scripts/diagrams/specs.ts` — 56 entri (slug, caption “Gambar N.1”, isi diagram).
 - **Renderer**: `devpath/scripts/diagrams/lib.ts` — flow, flowchart, ladder, matrix, arsitektur, ERD/kelas,
   states, tree, cards, structure, chart (curves/trio/gauges/bell), dan mockup (compare/grid/layout/devices/dashboard),
   semua palet gelap 960×540 agar konsisten di tema terang & gelap.
-- **Generate + patch**: `bun run scripts/visual-audit.ts` (devpath) — menulis 49 file SVG lalu memperbarui
+- **Generate + patch**: `bun run scripts/visual-audit.ts` (devpath) — menulis 56 file SVG lalu memperbarui
   `image_url` & `diagram_caption` di `src/lib/data/modules/*.ts`. Jalankan lagi bila spesifikasi diubah,
   lalu `npm run validate:data`, `npm run check`, dan `bun run db:seed` (api) untuk sinkron ke Supabase.
 - **Validasi**: `npm run validate:data` mewajibkan tiap visual punya `diagram_caption` dan `image_url`
@@ -264,8 +264,8 @@ sebagai fallback sehingga kuis tetap berfungsi saat API mati.
 | `npm run dev` (devpath) | jalankan frontend |
 | `npm run build` / `preview` | build & preview produksi |
 | `npm run check` | svelte-check (typecheck) |
-| `npm run validate:data` | validasi struktur 49 modul & 490 soal (7 bab × 10 soal) + caption/`image_url` visual |
-| `bun run scripts/visual-audit.ts` (devpath) | generate 49 SVG ke `static/diagrams/` + patch `image_url`/`diagram_caption` |
+| `npm run validate:data` | validasi struktur 56 modul & 560 soal (7 bab × 10 soal) + caption/`image_url` visual |
+| `bun run scripts/visual-audit.ts` (devpath) | generate 56 SVG ke `static/diagrams/` + patch `image_url`/`diagram_caption` |
 | `node scripts/shot-svg.mjs` (devpath, server menyala) | screenshot beberapa SVG ke folder sementara untuk QA visual |
 | `node scripts/smoke-expansion.mjs` (devpath, server menyala) | E2E smoke: tema, roadmap 7 bab, kuis 10 soal, ambang ≥ 70 |
 | `bun run dev` (api) | jalankan API (watch) |

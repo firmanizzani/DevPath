@@ -44,7 +44,7 @@ async function main() {
 	}
 
 	// Konten lama dihapus dulu (cascade ke quiz_questions) supaya id primair bab
-	// selalu mengikuti konten baru (49 bab, skema id SE=1-7 ... NE=43-49).
+	// selalu mengikuti konten baru (56 bab, skema id SE=1-7 ... DO=50-56).
 	// Progres pengguna (user_progress) tidak tersentuh — hanya bergantung scope+bab_number.
 	console.log('[seed] menghapus konten bab & kuis lama...');
 	await db.delete(schema.quizQuestions);
@@ -111,7 +111,7 @@ async function main() {
 
 	console.log('[seed] selesai.');
 
-	// Jaga urutan serial setelah insert id eksplisit (1..49).
+	// Jaga urutan serial setelah insert id eksplisit (1..56).
 	await db.execute(
 		sql`select setval('bab_modules_id_seq', coalesce((select max(id) from bab_modules), 0) + 1, false)`
 	);
