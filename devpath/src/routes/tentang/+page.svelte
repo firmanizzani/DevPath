@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ArrowRight, Layers, Database, Server, Palette, ShieldCheck, Zap } from '@lucide/svelte';
-	import { TOTAL_MODULES, TOTAL_QUESTIONS, TOTAL_SCOPES } from '$lib/data';
+	import { TOTAL_MODULES, TOTAL_QUESTIONS, TOTAL_SCOPES } from '$lib/data/meta';
 
 	const flow = [
 		{ title: 'Pilih Scope', desc: 'Tentukan alur karir yang ingin kamu kuasai dari 7 pilihan.' },

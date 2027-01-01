@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
-import { getScope, getModule, BABS_PER_SCOPE } from '$lib/data';
+import { getScope, BABS_PER_SCOPE } from '$lib/data/meta';
 import { fetchModule } from '$lib/services/content';
 
 export const load: PageLoad = async ({ params }) => {

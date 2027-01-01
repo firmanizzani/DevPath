@@ -16,7 +16,6 @@
 	import { onMount } from 'svelte';
 	import { progress, totalXp, statsFor, passed, PASS_SCORE, BABS_PER_SCOPE } from '$lib/services/progress';
 	import { readResult, formatDuration, type QuizResult } from '$lib/services/result';
-	import { nextModule } from '$lib/data';
 	import RichText from '$lib/components/RichText.svelte';
 
 	let { data } = $props();
@@ -34,7 +33,7 @@
 	});
 
 	const pass = $derived(passed(result?.score ?? 0));
-	const next = $derived(nextModule(data.scope.id, data.mod.bab_number));
+	const next = $derived(data.next);
 	const stats = $derived(statsFor($progress, data.scope));
 	const level = $derived(Math.floor(totalXp($progress) / 500) + 1);
 	const xpGained = $derived(result?.score ?? 0);
@@ -220,7 +219,7 @@
 						<p class="text-sm leading-[22px] text-ink-3 mt-2 max-w-2xl">{next.subtitle} · lanjutkan alur belajar kamu tanpa kehilangan momentum.</p>
 						<div class="flex flex-wrap items-center gap-2 mt-4">
 							<span class="label px-2.5 py-1 rounded-xs bg-elevated border border-line text-ink-3">{BABS_PER_SCOPE} Bab total</span>
-							<span class="label px-2.5 py-1 rounded-xs bg-elevated border border-line text-ink-3">{next.quiz.length} Kuis Interaktif</span>
+							<span class="label px-2.5 py-1 rounded-xs bg-elevated border border-line text-ink-3">{next.quizCount} Kuis Interaktif</span>
 							<span class="label px-2.5 py-1 rounded-xs bg-elevated border border-line text-ink-3">{data.scope.est_time}</span>
 						</div>
 						<div class="grid sm:grid-cols-3 gap-3 mt-5">

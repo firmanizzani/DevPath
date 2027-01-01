@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store';
 import type { Scope } from '$lib/data/types';
-import { BABS_PER_SCOPE, QUESTIONS_PER_BAB } from '$lib/data';
+import { BABS_PER_SCOPE, QUESTIONS_PER_BAB } from '$lib/data/meta';
 
 /** Standar kelulusan: minimal 7 dari 10 soal benar (>= 70) untuk membuka bab berikutnya. */
 export const PASS_SCORE = 70;

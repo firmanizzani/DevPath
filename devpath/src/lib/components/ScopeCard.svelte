@@ -4,11 +4,11 @@
 	import type { ScopeStats } from '$lib/services/progress';
 	import ScopeIcon from './ScopeIcon.svelte';
 	import ProgressBar from './ProgressBar.svelte';
-	import { questionsOfScope } from '$lib/data';
+	import { QUESTIONS_PER_SCOPE } from '$lib/data/meta';
 
 	let { scope, stats }: { scope: Scope; stats: ScopeStats } = $props();
 
-	const questions = $derived(questionsOfScope(scope.id));
+	const questions = QUESTIONS_PER_SCOPE;
 	const tone = $derived(stats.status === 'completed' ? 'ok' : stats.status === 'in-progress' ? 'warn' : 'neutral');
 	const hoverBorder = $derived(
 		stats.status === 'completed'

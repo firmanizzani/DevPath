@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
-import { getScope, getModule, BABS_PER_SCOPE } from '$lib/data';
-import { fetchModule } from '$lib/services/content';
+import { getScope, BABS_PER_SCOPE } from '$lib/data/meta';
+import { fetchModule, fetchNextModuleSummary } from '$lib/services/content';
 
 export const load: PageLoad = async ({ params }) => {
 	const scope = getScope(params.scope);
@@ -12,9 +12,12 @@ export const load: PageLoad = async ({ params }) => {
 		error(404, 'Bab tidak ditemukan');
 	}
 
-	const result = await fetchModule(scope.id, babNumber);
+	const [result, nextBab] = await Promise.all([
+		fetchModule(scope.id, babNumber),
+		fetchNextModuleSummary(scope.id, babNumber)
+	]);
 	const mod = result.data;
 	if (!mod) error(404, 'Kuis tidak ditemukan');
 
-	return { scope, mod, source: result.source };
+	return { scope, mod, nextBab, source: result.source };
 };

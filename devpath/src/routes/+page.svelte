@@ -3,7 +3,7 @@
 	import { ArrowRight, Compass, Route, Terminal, Layers, BadgeCheck, SlidersHorizontal } from '@lucide/svelte';
 	import ScopeCard from '$lib/components/ScopeCard.svelte';
 	import type { Scope } from '$lib/data/types';
-	import { categories, TOTAL_MODULES, TOTAL_SCOPES, TOTAL_QUESTIONS } from '$lib/data';
+	import { categories, TOTAL_MODULES, TOTAL_SCOPES, TOTAL_QUESTIONS } from '$lib/data/meta';
 	import { progress, statsFor } from '$lib/services/progress';
 
 	let { data } = $props();
