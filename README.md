@@ -88,8 +88,8 @@ sesuai repository tujuan. Jangan gunakan `git add -f` untuk file yang diabaikan.
 ### Pemeriksaan database manual (GitHub Actions)
 
 Workflow `.github/workflows/supabase-health.yml` membaca maksimal satu ID dari masing-masing
-tabel `scopes`, `bab_modules`, dan `quiz_questions` ketika dijalankan manual.
-**Jadwal otomatis dinonaktifkan sementara** agar kegagalan pemeriksaan tidak menghasilkan notifikasi harian.
+tabel `scopes`, `bab_modules`, dan `quiz_questions`, dijadwalkan otomatis setiap dua hari
+(cron `0 3 */2 * *`) dan bisa juga dijalankan manual dari tab Actions.
 Pemeriksaan ini memastikan Data API dan akses baca tabel berfungsi, serta menghasilkan aktivitas
 database tanpa mengubah materi atau progres pengguna. Request yang gagal membuat workflow gagal.
 
@@ -102,8 +102,8 @@ Setelah repository di-push ke GitHub:
 3. Pastikan workflow ada di default branch, kemudian buka **Actions → Supabase database health → Run workflow**
    untuk verifikasi awal. Aktifkan GitHub Actions bila repository memintanya.
 
-Workflow hanya memiliki pemicu `workflow_dispatch`; push atau pergantian hari tidak menjalankannya.
-Jalankan manual setelah Supabase siap dan konfigurasi secrets selesai.
+Workflow berjalan otomatis sesuai jadwal dan dapat juga dijalankan manual kapan saja.
+Push tidak memicunya; jadwal memakai default branch, jadi pastikan perubahan ini sudah ada di sana.
 
 Supabase Free menilai kecukupan aktivitas database selama tujuh hari; pemeriksaan ini tidak menjamin
 proyek tidak akan di-pause. Jika proyek sudah di-pause, resume dahulu melalui Supabase Dashboard.
