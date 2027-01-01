@@ -27,13 +27,17 @@ const app = new Elysia()
 		database: source(),
 		timestamp: new Date().toISOString()
 	}))
-	.get('/api/scopes', async () => listScopes())
+	.get('/api/scopes', async ({ set }) => {
+		set.headers['cache-control'] = 'public, max-age=300, stale-while-revalidate=600';
+		return listScopes();
+	})
 	.get('/api/scopes/:id', async ({ params, set }) => {
 		const scope = await findScope(params.id);
 		if (!scope) {
 			set.status = 404;
 			return { error: 'Scope tidak ditemukan', id: params.id };
 		}
+		set.headers['cache-control'] = 'public, max-age=300, stale-while-revalidate=600';
 		return scope;
 	})
 	.get('/api/scopes/:id/modules', async ({ params, set, request }) => {
@@ -45,6 +49,9 @@ const app = new Elysia()
 		const modules = await listModules(params.id);
 		const userId = await requireUser(request.headers.get('authorization') ?? undefined);
 		const scores = await fetchScopeScores(userId, params.id);
+		set.headers['cache-control'] = userId
+			? 'private, no-store'
+			: 'public, max-age=60, stale-while-revalidate=300';
 		return modules.map((mod) => {
 			const status = scores.get(mod.bab_number);
 			return {
@@ -65,6 +72,7 @@ const app = new Elysia()
 			set.status = 404;
 			return { error: 'Modul tidak ditemukan', scope: params.id, bab: babNumber };
 		}
+		set.headers['cache-control'] = 'public, max-age=120, stale-while-revalidate=600';
 		return mod;
 	})
 	// Kuis tersanitasi: tanpa kunci jawaban & pembahasan (aman dikirim ke client).
@@ -79,6 +87,7 @@ const app = new Elysia()
 			set.status = 404;
 			return { error: 'Modul tidak ditemukan', babId };
 		}
+		set.headers['cache-control'] = 'public, max-age=300, stale-while-revalidate=600';
 		return {
 			id: mod.id,
 			scope_id: mod.scope_id,

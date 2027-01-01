@@ -24,12 +24,11 @@
 		QUESTIONS_PER_BAB
 	} from '$lib/services/progress';
 	import { saveResult } from '$lib/services/result';
-	import { nextModule } from '$lib/data';
 	import { postQuizSubmit } from '$lib/services/content';
 
 	let { data } = $props();
 
-	const nextBab = $derived(nextModule(data.scope.id, data.mod.bab_number));
+	const nextBab = $derived(data.nextBab);
 
 	function roman(n: number) {
 		return ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][n - 1] ?? 'I';
@@ -71,17 +70,10 @@
 		submitting = true;
 		try {
 			const answerList = questions.map((_, i) => answers[i] ?? -1);
-			let correct = questions.filter(
+			const correct = questions.filter(
 				(question, i) => answers[i] === question.correct_answer_index
 			).length;
-			let score = Math.round((correct / total) * 100);
-
-			// Penilaian oleh server (simpan ke user_progress bila >= PASS_SCORE) — fallback lokal.
-			const remote = await postQuizSubmit(data.mod.id, answerList);
-			if (remote) {
-				score = remote.score;
-				correct = remote.correct;
-			}
+			const score = Math.round((correct / total) * 100);
 
 			saveResult({
 				scope_id: data.scope.id,
@@ -95,10 +87,17 @@
 			});
 			markCompleted(data.scope.id, data.mod.bab_number, score);
 
-			if (passed(score)) {
-				void import('$lib/services/progressSync').then(({ pushCompletion }) =>
-					pushCompletion(data.scope.id, data.mod.bab_number, score, true)
-				);
+			// Penilaian & simpan ke server hanya relevan untuk user login, berjalan di latar belakang.
+			if (data.user) {
+				void postQuizSubmit(data.mod.id, answerList)
+					.then((remote) => {
+						if (passed(score) && (!remote || !remote.saved)) {
+							return import('$lib/services/progressSync').then(({ pushCompletion }) =>
+								pushCompletion(data.scope.id, data.mod.bab_number, score, true)
+							);
+						}
+					})
+					.catch(() => {});
 			}
 
 			await goto(`/hasil/${data.scope.id}/${data.mod.bab_number}`);

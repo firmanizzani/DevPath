@@ -20,6 +20,10 @@ async function safe<T>(fn: () => Promise<T>): Promise<T | null> {
 	}
 }
 
+/** Cache konten di memori (konten jarang berubah) agar request berulang tidak selalu ke DB. */
+const CONTENT_TTL_MS = 5 * 60 * 1000;
+const contentCache = new Map<string, { expires: number; value: unknown }>();
+
 function toScope(row: ScopeRow): Scope {
 	return {
 		id: row.id,
@@ -70,18 +74,28 @@ function toModule(bab: BabRow, questions: QuestionRow[]): BabModule {
 }
 
 export async function listScopes(): Promise<Scope[]> {
+	const cached = contentCache.get('scopes');
+	if (cached && cached.expires > Date.now()) return cached.value as Scope[];
 	const rows = await safe(() => db!.query.scopes.findMany({ orderBy: asc(schema.scopes.title) }));
-	if (rows && rows.length) return rows.map(toScope);
-	return localScopes;
+	const value = rows && rows.length ? rows.map(toScope) : localScopes;
+	contentCache.set('scopes', { expires: Date.now() + CONTENT_TTL_MS, value });
+	return value;
 }
 
 export async function findScope(id: string): Promise<Scope | undefined> {
+	const key = `scope:${id}`;
+	const cached = contentCache.get(key);
+	if (cached && cached.expires > Date.now()) return cached.value as Scope;
 	const rows = await safe(() => db!.query.scopes.findMany({ where: eq(schema.scopes.id, id) }));
-	if (rows && rows.length) return toScope(rows[0]);
-	return localScopes.find((scope) => scope.id === id);
+	const value = rows && rows.length ? toScope(rows[0]) : localScopes.find((scope) => scope.id === id);
+	if (value) contentCache.set(key, { expires: Date.now() + CONTENT_TTL_MS, value });
+	return value;
 }
 
 export async function listModules(scopeId: string): Promise<BabModule[]> {
+	const key = `modules:${scopeId}`;
+	const cached = contentCache.get(key);
+	if (cached && cached.expires > Date.now()) return cached.value as BabModule[];
 	const rows = await safe(() =>
 		db!.query.babModules.findMany({
 			where: eq(schema.babModules.scope_id, scopeId),
@@ -89,13 +103,18 @@ export async function listModules(scopeId: string): Promise<BabModule[]> {
 			with: { questions: true }
 		})
 	);
-	if (rows && rows.length) {
-		return rows.map((bab) => toModule(bab, bab.questions ?? []));
-	}
-	return localModulesOfScope(scopeId);
+	const value =
+		rows && rows.length
+			? rows.map((bab) => toModule(bab, bab.questions ?? []))
+			: localModulesOfScope(scopeId);
+	contentCache.set(key, { expires: Date.now() + CONTENT_TTL_MS, value });
+	return value;
 }
 
 export async function findModule(scopeId: string, babNumber: number): Promise<BabModule | undefined> {
+	const key = `module:${scopeId}:${babNumber}`;
+	const cached = contentCache.get(key);
+	if (cached && cached.expires > Date.now()) return cached.value as BabModule;
 	const rows = await safe(() =>
 		db!.query.babModules.findMany({
 			where: (table, { and, eq }) =>
@@ -104,14 +123,21 @@ export async function findModule(scopeId: string, babNumber: number): Promise<Ba
 			limit: 1
 		})
 	);
-	if (rows && rows.length) return toModule(rows[0], rows[0].questions ?? []);
-	return localGetModule(scopeId, babNumber);
+	const value =
+		rows && rows.length
+			? toModule(rows[0], rows[0].questions ?? [])
+			: localGetModule(scopeId, babNumber);
+	if (value) contentCache.set(key, { expires: Date.now() + CONTENT_TTL_MS, value });
+	return value;
 }
 
 export const source = () => (dbEnabled ? 'supabase(drizzle)' : 'local');
 
 /** Cari modul berdasarkan primair key `bab_modules.id` (untuk endpoint /api/modules/:babId). */
 export async function findModuleById(babId: number): Promise<BabModule | undefined> {
+	const key = `module-id:${babId}`;
+	const cached = contentCache.get(key);
+	if (cached && cached.expires > Date.now()) return cached.value as BabModule;
 	const rows = await safe(() =>
 		db!.query.babModules.findMany({
 			where: eq(schema.babModules.id, babId),
@@ -119,8 +145,12 @@ export async function findModuleById(babId: number): Promise<BabModule | undefin
 			limit: 1
 		})
 	);
-	if (rows && rows.length) return toModule(rows[0], rows[0].questions ?? []);
-	return localModules.find((mod) => mod.id === babId);
+	const value =
+		rows && rows.length
+			? toModule(rows[0], rows[0].questions ?? [])
+			: localModules.find((mod) => mod.id === babId);
+	if (value) contentCache.set(key, { expires: Date.now() + CONTENT_TTL_MS, value });
+	return value;
 }
 
 export type ModuleStatus = 'not-started' | 'in-progress' | 'completed';
